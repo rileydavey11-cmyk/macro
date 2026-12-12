@@ -2,6 +2,8 @@
 
 Choose **Resume** if available. Once the server is ready, open the private port **3000** at `/app/`. In Safari, use **Share → Add to Home Screen** to save the app. For updates pushed to this branch from another workspace, use **Source Control → … → Pull** in the Codespace, then refresh the app.
 
+Once dependencies and WebAssembly packages have built, run `bash .devcontainer/serve-built.sh` from the repository root to start Vite with those files. Keep its terminal running while using the preview. After dependency or Rust changes, refresh the build with `bash .devcontainer/start-preview.sh`.
+
 <div align="center">
   <a target="_blank" href="https://macro.com">
     <picture>
