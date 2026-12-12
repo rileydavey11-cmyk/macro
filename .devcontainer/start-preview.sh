@@ -27,8 +27,12 @@ fi
 nix --version
 nix --extra-experimental-features 'nix-command flakes' develop --command bash -eu -c '
   bun install --frozen-lockfile
+  export MACRO_PREVIEW_WASM_PACK="$(command -v wasm-pack)"
+  export MACRO_PREVIEW_TARGET_ROOT="$PWD/target"
+  mkdir -p "$MACRO_PREVIEW_TARGET_ROOT"
+  preview_bin="$PWD/.devcontainer/bin"
   cd apps/web
-  bun run dev:prepare
+  PATH="$preview_bin:$PATH" RUSTC_WRAPPER= CARGO_INCREMENTAL=0 bun run dev:prepare
   nohup bun run dev:server </dev/null > /tmp/macro-preview.log 2>&1 &
 '
 

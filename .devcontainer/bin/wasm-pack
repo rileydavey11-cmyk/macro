@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Macro writes each web package outside Cargo's target directory. Keep the
+# package for Vite, then release the compiler files before building the next.
+build_dir=$(mktemp -d "${MACRO_PREVIEW_TARGET_ROOT:?}/preview-wasm.XXXXXXXX")
+trap 'rm -rf -- "$build_dir"' EXIT
+export CARGO_TARGET_DIR="$build_dir"
+"${MACRO_PREVIEW_WASM_PACK:?}" "$@"
