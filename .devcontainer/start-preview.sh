@@ -33,6 +33,7 @@ nix --extra-experimental-features 'nix-command flakes' develop --command bash -e
   preview_bin="$PWD/.devcontainer/bin"
   cd apps/web
   PATH="$preview_bin:$PATH" RUSTC_WRAPPER= CARGO_INCREMENTAL=0 bun run dev:prepare
+  export NODE_OPTIONS="${NODE_OPTIONS:+$NODE_OPTIONS }--import=$PWD/../../.devcontainer/vite-native-bindings.mjs"
   nohup bun run dev:server </dev/null > /tmp/macro-preview.log 2>&1 &
 '
 
