@@ -1,3 +1,7 @@
+**[Open or resume the iPhone preview](https://codespaces.new/rileydavey11-cmyk/macro/tree/dev/iphone-preview?quickstart=1)**
+
+Choose **Resume** if available. Once the server is ready, open the private port **3000** at `/app/`. In Safari, use **Share → Add to Home Screen** to save the app. For updates pushed to this branch from another workspace, use **Source Control → … → Pull** in the Codespace, then refresh the app.
+
 <div align="center">
   <a target="_blank" href="https://macro.com">
     <picture>
