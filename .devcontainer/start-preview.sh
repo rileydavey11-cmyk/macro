@@ -5,6 +5,26 @@ set -euo pipefail
 export __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS="${CODESPACE_NAME}-3000.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}"
 export PORT=3000
 
+# Lifecycle commands can run before a login shell loads the Nix profile.
+if ! command -v nix >/dev/null; then
+  export PATH="$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:$PATH"
+fi
+
+if ! command -v nix >/dev/null; then
+  if (( EUID == 0 )); then
+    echo "This shell is running as root. Run 'Codespaces: Rebuild Container' to load the preview branch's codespace user." >&2
+    exit 1
+  fi
+  echo "Installing Nix for the Codespace user..."
+  installer=$(mktemp)
+  trap 'rm -f "$installer"' EXIT
+  curl --fail --show-error --silent --location --retry 2 \
+    https://releases.nixos.org/nix/nix-2.31.3/install --output "$installer"
+  echo "c9289c896c8ec670134e74330aa466732d3d3b06f9cda9f0b593baf1345d6616  $installer" | sha256sum --check
+  USER="$(id -un)" sh "$installer" --no-daemon --no-channel-add --no-modify-profile
+fi
+
+nix --version
 nix --extra-experimental-features 'nix-command flakes' develop --command bash -eu -c '
   bun install --frozen-lockfile
   cd apps/web
